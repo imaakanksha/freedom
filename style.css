@@ -1,0 +1,238 @@
+/* ═══════════════════════════════════════════════
+   E M E R G E N C E  —  Styles
+   ═══════════════════════════════════════════════ */
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  overflow: hidden;
+  background: #06060a;
+  cursor: crosshair;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  color: rgba(255, 255, 255, 0.8);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ── Vignette ── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,0.55) 100%);
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* ── Canvas ── */
+#canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+}
+
+/* ── Title Overlay ── */
+#title-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  pointer-events: all;
+  background: radial-gradient(ellipse at center, rgba(6,6,10,0.9) 0%, rgba(6,6,10,0.98) 70%);
+  transition: opacity 1.8s ease, visibility 1.8s ease;
+}
+
+#title-overlay.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#title-overlay h1 {
+  font-size: clamp(3rem, 10vw, 8rem);
+  font-weight: 300;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 0 60px rgba(120, 180, 255, 0.15);
+  animation: titlePulse 4s ease-in-out infinite;
+}
+
+.subtitle {
+  font-size: clamp(0.9rem, 2.5vw, 1.4rem);
+  font-weight: 300;
+  font-style: italic;
+  letter-spacing: 0.5em;
+  color: rgba(180, 200, 230, 0.5);
+  margin-top: 0.8rem;
+  animation: fadeInUp 2s ease 0.5s both;
+}
+
+.hint {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 200;
+  letter-spacing: 0.3em;
+  color: rgba(140, 160, 190, 0.35);
+  margin-top: 3rem;
+  animation: fadeInUp 2s ease 1.5s both, hintPulse 3s ease-in-out 3s infinite;
+}
+
+/* ── Poetry ── */
+#poetry-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  pointer-events: none;
+  text-align: center;
+  max-width: 80vw;
+}
+
+#poetry-text {
+  font-size: clamp(1.1rem, 3vw, 2rem);
+  font-weight: 300;
+  font-style: italic;
+  color: rgba(200, 210, 230, 0);
+  letter-spacing: 0.15em;
+  line-height: 1.8;
+  transition: color 2s ease;
+  text-shadow: 0 0 40px rgba(120, 160, 220, 0.1);
+}
+
+#poetry-text.visible {
+  color: rgba(200, 210, 230, 0.55);
+}
+
+/* ── Mode Label ── */
+#mode-label {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 1.8rem;
+  z-index: 20;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  font-weight: 200;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: rgba(160, 175, 200, 0.3);
+  transition: color 0.6s ease;
+  opacity: 0;
+  animation: fadeIn 1s ease 3s forwards;
+}
+
+#mode-label:hover {
+  color: rgba(160, 175, 200, 0.6);
+}
+
+/* ── Controls Hint ── */
+#controls-hint {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.8rem;
+  z-index: 20;
+  display: flex;
+  gap: 1.2rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.55rem;
+  font-weight: 200;
+  letter-spacing: 0.15em;
+  color: rgba(140, 155, 180, 0.2);
+  transition: color 0.6s ease;
+  opacity: 0;
+  animation: fadeIn 1s ease 3s forwards;
+}
+
+#controls-hint:hover {
+  color: rgba(140, 155, 180, 0.5);
+}
+
+kbd {
+  display: inline-block;
+  padding: 0.1em 0.4em;
+  border: 1px solid rgba(140, 155, 180, 0.15);
+  border-radius: 3px;
+  font-family: inherit;
+  font-size: inherit;
+  margin: 0 0.15em;
+}
+
+/* ── Audio Toggle ── */
+#audio-toggle {
+  position: fixed;
+  top: 1.5rem;
+  right: 1.8rem;
+  z-index: 20;
+  background: none;
+  border: 1px solid rgba(140, 155, 180, 0.12);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(160, 175, 200, 0.3);
+  cursor: pointer;
+  transition: all 0.4s ease;
+  opacity: 0;
+  animation: fadeIn 1s ease 3s forwards;
+}
+
+#audio-toggle:hover {
+  color: rgba(160, 175, 200, 0.7);
+  border-color: rgba(140, 155, 180, 0.3);
+  background: rgba(140, 155, 180, 0.05);
+}
+
+#audio-toggle.active {
+  color: rgba(120, 200, 255, 0.6);
+  border-color: rgba(120, 200, 255, 0.2);
+}
+
+/* ── Animations ── */
+@keyframes titlePulse {
+  0%, 100% { text-shadow: 0 0 60px rgba(120, 180, 255, 0.1); }
+  50% { text-shadow: 0 0 80px rgba(120, 180, 255, 0.25); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes hintPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  #controls-hint {
+    display: none;
+  }
+
+  #mode-label {
+    bottom: 1rem;
+    left: 1rem;
+  }
+
+  #audio-toggle {
+    top: 1rem;
+    right: 1rem;
+  }
+}

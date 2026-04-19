@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emergence — Beauty from Simplicity</title>
+  <meta name="description" content="An interactive meditation on emergence, complexity, and the beauty of simple rules creating infinite patterns.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=JetBrains+Mono:wght@200;300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+
+  <div id="title-overlay">
+    <h1>Emergence</h1>
+    <p class="subtitle">beauty from simplicity</p>
+    <p class="hint">click anywhere to begin</p>
+  </div>
+
+  <div id="poetry-container">
+    <p id="poetry-text"></p>
+  </div>
+
+  <div id="mode-label">
+    <span id="mode-name">Murmuration</span>
+  </div>
+
+  <div id="controls-hint">
+    <span><kbd>1</kbd>–<kbd>4</kbd> modes</span>
+    <span><kbd>Space</kbd> pause</span>
+    <span><kbd>C</kbd> palette</span>
+    <span><kbd>S</kbd> sound</span>
+  </div>
+
+  <button id="audio-toggle" title="Toggle ambient audio">
+    <svg id="audio-icon-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+      <line x1="23" y1="9" x2="17" y2="15"/>
+      <line x1="17" y1="9" x2="23" y2="15"/>
+    </svg>
+    <svg id="audio-icon-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" style="display:none">
+      <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+      <path d="M19.07 4.93a10 10 0 010 14.14"/>
+      <path d="M15.54 8.46a5 5 0 010 7.07"/>
+    </svg>
+  </button>
+
+  <script src="emergence.js"></script>
+</body>
+</html>
